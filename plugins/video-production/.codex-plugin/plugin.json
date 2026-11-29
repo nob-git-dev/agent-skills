@@ -1,0 +1,28 @@
+{
+  "name": "video-production",
+  "version": "0.1.0",
+  "description": "Video production workflow in six role-based skills: assets and audio, motion design, line-art diagrams, 3D and physics, and assembly/export with Remotion, Manim and FFmpeg.",
+  "author": {
+    "name": "nob-git-dev",
+    "url": "https://github.com/nob-git-dev"
+  },
+  "homepage": "https://github.com/nob-git-dev/agent-skills/tree/main/plugins/video-production",
+  "repository": "https://github.com/nob-git-dev/agent-skills",
+  "license": "CC-BY-NC-SA-4.0",
+  "keywords": ["video", "remotion", "motion-design", "animation", "three.js", "ffmpeg", "subtitles", "japanese"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Video Production",
+    "shortDescription": "素材探し・動きの設計・図解と3D・字幕・書き出しまでの動画制作。",
+    "longDescription": "Choose among 20 tools (Openverse, librosa, WhisperX, motion-design-skill, Motion, GSAP, Lottie, hairline, anatomy, anatomy-reveal, Blender, three.js, react-three-rapier, react-postprocessing, three.quarks, Tweakpane, Remotion, Remotion Skills, Manim, FFmpeg) per production step, check the machine (macOS, Linux ARM64 GPU hosts, cloud containers), and render deterministic MP4s.",
+    "developerName": "nob-git-dev",
+    "category": "Productivity",
+    "capabilities": ["video", "animation", "3d", "audio-analysis", "subtitles"],
+    "websiteURL": "https://github.com/nob-git-dev/agent-skills/tree/main/plugins/video-production",
+    "defaultPrompt": [
+      "［テーマ］の解説動画（16:9、60秒、字幕付き）を作る段取りを組んでください。",
+      "このBGMのビートを解析して、カットを合わせてください。",
+      "このナレーションから単語ごとの字幕を作ってください。"
+    ]
+  }
+}

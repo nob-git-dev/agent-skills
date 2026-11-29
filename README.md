@@ -60,13 +60,21 @@
 
 既存利用者との互換性のため、[edit-speech-transcripts](skills/edit-speech-transcripts/)、[edit-with-editing-engineering](skills/edit-with-editing-engineering/)、[write-clear-business-docs](skills/write-clear-business-docs/) は個別スキル版も残しています。
 
+### Video production
+
+| Plugin | Purpose |
+|---|---|
+| [video-production](plugins/video-production/) | 素材探し、動きの設計、図解・3D、字幕、書き出しまで、動画制作の20個の道具を役割ごとの6スキルにまとめて提供する |
+
+収録スキルは `video-pipeline`（入口）、`media-assets-audio`（Openverse・librosa・WhisperX）、`motion-animation`（motion-design-skill・Motion・GSAP・Lottie）、`diagram-lineart`（hairline・anatomy・anatomy-reveal）、`web-3d-physics`（Blender・three.js・react-three-rapier・react-postprocessing・three.quarks・Tweakpane）、`video-assembly`（Remotion・Remotion Skills・Manim・FFmpeg）です。macOS、Linux ARM64のGPU機、クラウドのコンテナそれぞれの注意を含みます。
+
 ### LLM evaluation
 
 | Skill | Purpose |
 |---|---|
 | [jlmb](skills/jlmb/) | Japanese LLM Benchmarkを安全かつ再現可能に実行・比較する |
 
-合計23個の独立スキルと、8スキルを収録した1個のプラグインです。
+合計23個の独立スキルと、8スキルを収録した `knowledge-workflows`、6スキルを収録した `video-production` の2個のプラグインです。
 
 UI設計の [統合版](dist/design-ui-from-patterns.md) と [校正版原稿付き統合版](dist/design-ui-from-patterns-with-source.md) も用意しています。スキルを読み分けられないAIへ指示・資料として渡せます。正本は [スキルのフォルダ](skills/design-ui-from-patterns/) です。
 
@@ -80,6 +88,15 @@ UI設計の [統合版](dist/design-ui-from-patterns.md) と [校正版原稿付
 - **Progressive disclosure**: 長い基準、テンプレート、スクリプトは各スキルの `references/`、`assets/`、`scripts/` に分ける
 
 ## インストール
+
+### Video Productionプラグイン（Claude Code）
+
+```bash
+claude plugin marketplace add nob-git-dev/agent-skills
+claude plugin install video-production@nob-agent-skills
+```
+
+Claude Code の中からは `/plugin install video-production --marketplace nob-git-dev/agent-skills` でも入ります。クラウドのセッション（Claude Code on the web）で使う設定と Codex での導入は [プラグインのREADME](plugins/video-production/README.md#インストール) を見てください。
 
 ### Knowledge Workflowsプラグイン
 

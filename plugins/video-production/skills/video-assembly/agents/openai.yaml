@@ -1,0 +1,4 @@
+interface:
+  display_name: "動画の組み立てと書き出し"
+  short_description: "Remotion・Manim・FFmpegで組み立て、量産し、MP4に書き出して確かめる"
+  default_prompt: "$video-assembly を使い、このRemotionプロジェクトを1080pのMP4に書き出してください。"

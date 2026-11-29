@@ -2,6 +2,21 @@
 
 スキルの振る舞いが変わる変更を、理由とあわせて記録します。新しいものが上です。
 
+## 2026-11-29 video-production プラグインを追加
+
+動画制作の20個の道具を、役割ごとの6スキルにまとめた `video-production` プラグインを追加しました。Claude Code のプラグインとして入れられるよう、リポジトリ直下に `.claude-plugin/marketplace.json`（marketplace名 `nob-agent-skills`。`agent-skills` は Claude Code で予約された名前のため使えない）を置きました。
+
+### 背景
+
+素材探し、動きの設計、3Dや図解、字幕付け、書き出しまでを AI に任せる流れを、新しいセッション、既存のセッション、Mac、ARM64 の GPU 機（GX10）のどこからでも同じ手順で使えるようにするためです。道具ごとに動く機械が違うため（Blender の公式 Linux 版は x86_64 のみ、PyPI の aarch64 向け CTranslate2 は CPU 版など）、環境の確認を最初の手順に入れました。
+
+### 内容
+
+- `video-pipeline`（入口）、`media-assets-audio`、`motion-animation`、`diagram-lineart`、`web-3d-physics`、`video-assembly`
+- 動画に書き出すときは、動き・物理・粒子をフレーム番号から決める形にする規則を各スキルに入れました。Remotion はフレームを並列・順不同で描くため、実時間で動くアニメや物理は書き出すたびに結果が変わります
+- スクリプト: 環境確認、他者スキルの取得（既定は表示のみ）、Openverse の検索とライセンス表記、librosa の拍解析、WhisperX / faster-whisper の JSON から Remotion の Caption と SRT への変換、Rapier の物理のベイク、動く図の HTML の録画
+- motion-design-skill、hairline、anatomy、anatomy-reveal、Remotion Skills は本文を収録せず、配布元からの取得と使い分けだけを案内しています
+
 ## 2026-11-27 explainer-script を追加
 
 解説動画の台本や解説記事を書く `explainer-script` を追加しました。

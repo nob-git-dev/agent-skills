@@ -1,0 +1,19 @@
+{
+  "name": "nob-agent-skills",
+  "owner": {
+    "name": "nob-git-dev",
+    "url": "https://github.com/nob-git-dev"
+  },
+  "metadata": {
+    "description": "Agent Skills and plugins by nob-git-dev for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "video-production",
+      "source": "./plugins/video-production",
+      "description": "動画制作を役割ごとの6スキルにまとめたプラグイン（素材と音、動きの設計、図解と線画、3Dと物理、組み立てと書き出し）。",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

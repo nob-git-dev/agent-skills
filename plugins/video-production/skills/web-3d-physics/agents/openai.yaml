@@ -1,0 +1,4 @@
+interface:
+  display_name: "3Dと物理演出"
+  short_description: "three.js・Rapier・ポストプロセス・粒子・Tweakpane・Blenderで3D演出を作り、書き出し用に物理をベイクする"
+  default_prompt: "$web-3d-physics を使い、箱が落ちて転がる3Dカットを作ってください。"

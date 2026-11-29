@@ -1,0 +1,4 @@
+interface:
+  display_name: "動きの設計とアニメーション"
+  short_description: "緩急・長さ・順番を決め、Motion・GSAP・Lottieで実装し、動画ではフレームに同期させる"
+  default_prompt: "$motion-animation を使い、このテロップの出し方を気持ちいい動きにしてください。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "図解と線画"
+  short_description: "hairline・anatomy・anatomy-revealで線画・アイソメ図・分解動画を作り、動画に取り込む"
+  default_prompt: "$diagram-lineart を使い、［製品］の中身が分解されて見える展示動画を作ってください。"

@@ -38,6 +38,14 @@
       "selection": "ui-design-decisions"
     },
     {
+      "name": "diagram-lineart",
+      "description": "図解と線画の表現を作り、動画に取り込む。SVGの線が手書きのように描かれていく動き（hairline）、機械や製品の内部構造をななめ上から見たアイソメ図（anatomy）、その図が分解されて中身が見えていく展示動画（anatomy-reveal）を、作者が配布しているスキルに任せて作り、出力をMP4やRemotionの部品にする。「線が描かれていくアニメ」「ロゴを手書き風に登場させたい」「アイソメ図で仕組みを説明したい」「分解図」「製品の中身を見せる動画」「テアダウン」と言われたら使う。数式の図はvideo-assemblyのManim、立体を自由に動かす3Dはweb-3d-physicsを使う。",
+      "entrypoint": "plugins/video-production/skills/diagram-lineart/SKILL.md",
+      "directory": "plugins/video-production/skills/diagram-lineart",
+      "aliases": [],
+      "selection": "match-description"
+    },
+    {
       "name": "edit-speech-transcripts",
       "description": "Edit and proofread Japanese speech-to-text transcripts from interviews, podcasts, lectures, classes, webinars, meetings, and videos while preserving every speaker's words, sequence, tone, and primary information without summarizing. Use when cleaning ASR or AI transcription errors, correcting punctuation and grammar, formatting dialogue and speakers, restoring supported conversational nuance, or verifying the spelling and existence of technical terms, proper nouns, product names, and field-specific jargon.",
       "entrypoint": "skills/edit-speech-transcripts/SKILL.md",
@@ -102,6 +110,22 @@
       "description": "Transform Japanese text, conversations, articles, reports, meeting notes, transcripts, URLs, and files into an adaptive, neutral summary that is immediately understandable without losing essential facts, relationships, or caveats. Use when the user asks for make-clear-summary, a clear summary, an easy overview, a brief explanation of complex material, or a fast way to understand what something means. Do not use when the user explicitly requests the fixed 1-3-1 format or persuasive character-limited copy.",
       "entrypoint": "plugins/knowledge-workflows/skills/make-clear-summary/SKILL.md",
       "directory": "plugins/knowledge-workflows/skills/make-clear-summary",
+      "aliases": [],
+      "selection": "match-description"
+    },
+    {
+      "name": "media-assets-audio",
+      "description": "動画の素材と音を用意する。Openverseで自由に使えるCCライセンスの画像・効果音・音楽を探してライセンス表記を残し、librosaで曲のテンポと拍を解析して映像のカットをビートに合わせ、WhisperX（または単語タイムスタンプ付きのfaster-whisper）でナレーションを文字起こしして単語ごとの時刻付き字幕や話者分けの書き起こしを作る。「フリー素材を探して」「CCライセンスの効果音」「BGMのビートに合わせてカット」「テンポを測って」「しゃべりに合わせて字幕を出したい」「話者を分けて書き起こし」「SRTを作って」と言われたら使う。文字起こしの文章を校正するだけなら edit-speech-transcripts を使う。",
+      "entrypoint": "plugins/video-production/skills/media-assets-audio/SKILL.md",
+      "directory": "plugins/video-production/skills/media-assets-audio",
+      "aliases": [],
+      "selection": "match-description"
+    },
+    {
+      "name": "motion-animation",
+      "description": "動画やWebページの動きを設計して実装する。緩急（イージング）・長さ・順番（振り付け）を先に決め、Motion・GSAP・Lottieから道具を選び、動画に書き出すときはフレーム番号で動きを決めて毎回同じ絵になるようにする。「気持ちいい動きにして」「アニメが機械的」「ふわっと出したい」「スクロールに合わせて動かしたい」「ロゴアニメ」「テロップの出し方」「After Effectsのアニメを使いたい」「GSAPやLottieをRemotionで使いたい」と言われたら使う。3Dの動きはweb-3d-physics、SVG線画の描画はdiagram-lineartを使う。",
+      "entrypoint": "plugins/video-production/skills/motion-animation/SKILL.md",
+      "directory": "plugins/video-production/skills/motion-animation",
       "aliases": [],
       "selection": "match-description"
     },
@@ -224,6 +248,30 @@
       "directory": "skills/ui",
       "aliases": [],
       "selection": "ui-implementation"
+    },
+    {
+      "name": "video-assembly",
+      "description": "動画を組み立てて書き出す。RemotionでReactのコードから動画を作り（テロップ・グラフ・字幕・3Dを1本のタイムラインに並べ、データを差し替えて量産する）、Remotion Skillsで正しい書き方に従い、Manimで数式・図形が変化する解説アニメを作り、FFmpegで変換・切り出し・結合・圧縮・字幕の焼き込みをする。「MP4に書き出して」「Remotionで動画を作って」「データを差し替えて何本も作りたい」「数式のアニメ」「3Blue1Brownみたいに」「動画をつなげて」「圧縮して」「字幕を焼き込んで」「縦動画に変換」と言われたら使う。",
+      "entrypoint": "plugins/video-production/skills/video-assembly/SKILL.md",
+      "directory": "plugins/video-production/skills/video-assembly",
+      "aliases": [],
+      "selection": "match-description"
+    },
+    {
+      "name": "video-pipeline",
+      "description": "動画制作を、素材探し→動きの設計→図解・3D→字幕→書き出しの一つの流れとしてAIに任せるときの入口。Remotion・Manim・FFmpeg・GSAP・Motion・Lottie・three.js・Blender・hairline・anatomy・Openverse・librosa・WhisperXなど20個の道具から工程ごとに使うものを選び、実行環境（macOS / Linux ARM64のGPU機 / クラウドのx86コンテナ）を確かめて作業場を組む。「動画を作って」「解説動画を作りたい」「ロゴアニメを動画にして」「字幕付きで書き出して」「曲のビートに合わせて」「どの道具を使えばいい？」と言われたら最初に使う。個別工程だけの依頼は、各工程のスキル（motion-animation、diagram-lineart、web-3d-physics、video-assembly、media-assets-audio）を直接使ってよい。",
+      "entrypoint": "plugins/video-production/skills/video-pipeline/SKILL.md",
+      "directory": "plugins/video-production/skills/video-pipeline",
+      "aliases": [],
+      "selection": "match-description"
+    },
+    {
+      "name": "web-3d-physics",
+      "description": "動画やWebページの3D演出と物理演出を作る。three.js（React Three Fiber）でシーンを組み、react-three-rapierで重力・衝突、react-postprocessingで光のにじみ・ぼかし・色調補正、three.quarksで炎・煙・火花の粒子、Tweakpaneでスライダー調整を行い、Blenderで本格的なモデリングとレンダリングをする。動画に書き出すときは物理と粒子をフレーム番号から決まる形にする。「3Dで見せたい」「物が落ちて転がる演出」「ブルームを効かせたい」「炎や火花のエフェクト」「パラメータをスライダーで調整したい」「Blenderでレンダリング」「3Dモデルを動画に入れたい」と言われたら使う。平面のアニメはmotion-animation、アイソメの図解はdiagram-lineartを使う。",
+      "entrypoint": "plugins/video-production/skills/web-3d-physics/SKILL.md",
+      "directory": "plugins/video-production/skills/web-3d-physics",
+      "aliases": [],
+      "selection": "match-description"
     },
     {
       "name": "write-clear-business-docs",

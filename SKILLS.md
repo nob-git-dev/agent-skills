@@ -55,6 +55,19 @@
 
 要約と全文校正は別の仕事です。短くする依頼がない全文校正で内容を削らないでください。
 
+## 動画制作（video-productionプラグイン）
+
+| 依頼の中心 | 入口 |
+|---|---|
+| 動画を最初から作る、どの道具を使うか決める、作業環境を確かめる | [video-pipeline](plugins/video-production/skills/video-pipeline/SKILL.md) |
+| CC素材の検索とライセンス表記、BGMの拍の解析、単語の時刻付き字幕 | [media-assets-audio](plugins/video-production/skills/media-assets-audio/SKILL.md) |
+| 動きの緩急・長さ・順番、Motion・GSAP・Lottie | [motion-animation](plugins/video-production/skills/motion-animation/SKILL.md) |
+| SVG線画が描かれる動き、アイソメ図解、分解展示動画 | [diagram-lineart](plugins/video-production/skills/diagram-lineart/SKILL.md) |
+| three.js・物理・ポストプロセス・粒子・Blender | [web-3d-physics](plugins/video-production/skills/web-3d-physics/SKILL.md) |
+| Remotion・Manim・FFmpegでの組み立て、量産、書き出し | [video-assembly](plugins/video-production/skills/video-assembly/SKILL.md) |
+
+台本の文章を書くのは explainer-script、文字起こしの全文校正は edit-speech-transcripts です。動画制作のスキルは、文章ができた後の映像と音を担当します。
+
 ## エージェントの学習・評価
 
 | 依頼の中心 | 入口 |

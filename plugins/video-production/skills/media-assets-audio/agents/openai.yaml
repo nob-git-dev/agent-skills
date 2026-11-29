@@ -1,0 +1,4 @@
+interface:
+  display_name: "素材と音"
+  short_description: "Openverseで素材を探して表記を残し、librosaで拍を、WhisperXで単語の時刻を取る"
+  default_prompt: "$media-assets-audio を使い、このBGMのビートを解析して、ナレーションの字幕を作ってください。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "動画制作の入口"
+  short_description: "20個の道具から工程ごとに選び、環境を確かめて素材探しから書き出しまでを組む"
+  default_prompt: "$video-pipeline を使い、［テーマ］の解説動画（16:9、60秒、字幕付き）を作る段取りを組んでください。"
